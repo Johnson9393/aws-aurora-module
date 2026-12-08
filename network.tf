@@ -37,7 +37,7 @@ resource "aws_security_group_rule" "from_eks" {
   to_port                  = var.port
   protocol                 = "tcp"
   security_group_id        = aws_security_group.this.id
-  source_security_group_id = each.value
+  source_security_group_id = each.value # source security group id we used instead cidr block  cuz we want to allow traffic from specific security groups (EKS cluster SGs) rather than from a range of IP addresses.
 }
 
 resource "aws_security_group_rule" "from_cidr" {
